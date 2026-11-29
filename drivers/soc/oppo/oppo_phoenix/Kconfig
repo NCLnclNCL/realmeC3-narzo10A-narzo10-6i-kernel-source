@@ -2,6 +2,6 @@
 #change 'y' to 'n', if you want fo close phoenix feature
 config OPPO_PHOENIX
     bool "oppo phoenix project"
-    default y
+    default n
     help
       define this config to init oppo phoenix project.
