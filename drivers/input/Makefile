@@ -4,7 +4,8 @@
 #
 
 # Each configuration option enables a list of files.
-
+export TARGET_PRODUCT := full_oppo6769
+export OPPO_TARGET_DEVICE := oppo6769
 obj-$(CONFIG_INPUT)		+= input-core.o
 input-core-y := input.o input-compat.o input-mt.o ff-core.o
 
