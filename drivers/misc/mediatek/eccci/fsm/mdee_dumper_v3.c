@@ -111,7 +111,9 @@ char *aed_str_for_hash = NULL;
     }
     logBuf[BUF_LOG_LENGTH - 1] = '\0';
     CCCI_NORMAL_LOG(md_id, FSM, "modem crash wirte to critical log. hashid = %u, cause = %s.", hashId, logBuf);
+#ifdef CONFIG_OPPO_CRITICALLOG
     mm_keylog_write_modemdump(hashId, logBuf, MODEM_MONITOR_ID);
+#endif /*VENDOR_EDIT*/
     vfree(logBuf);
   }
 //#endif /*VENDOR_EDIT*/

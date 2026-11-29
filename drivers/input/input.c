@@ -376,8 +376,10 @@ static void input_handle_event(struct input_dev *dev,
 	int disposition = input_get_disposition(dev, type, code, &value);
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_FORCE_DUMP
 	// Bin.Xu@BSP.Kernel.Stability, 2019/11/11, Add for oppo dump
 	oppo_key_event(type, code, value);
+#endif /* VENDOR_EDIT */
 #endif /* VENDOR_EDIT */
 
 	if (disposition != INPUT_IGNORE_EVENT && type != EV_SYN)

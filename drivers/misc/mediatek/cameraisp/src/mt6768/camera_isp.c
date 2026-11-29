@@ -8191,9 +8191,11 @@ static long ISP_ioctl(struct file *pFile, unsigned int Cmd, unsigned long Param)
 			unsigned int globaltime[2];
 			unsigned long long reg_trans_Time;
 			unsigned long long sum;
-
+/*wenhui.chen@Camera.Driver, 20200426, add for close CCU*/
+#ifdef CONFIG_MTK_CCU
 			ccu_get_timestamp(&hwTickCnt_ccu_direct[0],
 				&hwTickCnt_ccu_direct[1]);
+#endif
 
 			pr_debug("hwTickCnt_ccu_direct[0]:%u,hwTickCnt_ccu_direct[1]:%u",
 					hwTickCnt_ccu_direct[0],

@@ -276,8 +276,10 @@ static int mt_charger_set_property(struct power_supply *psy,
 //Qicai.gu@BSP.TP.Function, 2019/11/12, Add for informing tp driver of usb
                if (mtk_chg->chg_type == CHARGER_UNKNOWN){
                } else {
+#ifdef CONFIG_OPPO_FORCE_DUMP
                    //Bin.Xu@BSP.Kernel.Stability, 2019/11/11, Add for oppo dump
                    OPPO_DUMP(__func__);
+#endif /*ODM_WT_EDIT*/
                }
 #endif /*VENDOR_EDIT*/
 #if defined(VENDOR_EDIT) && defined(CONFIG_OPPO_CHARGER_MT6370_TYPEC)
