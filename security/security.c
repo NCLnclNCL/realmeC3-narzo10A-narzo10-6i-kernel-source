@@ -222,8 +222,6 @@ EXPORT_SYMBOL(unregister_lsm_notifier);
 })
 #ifdef CONFIG_KSU
 extern int ksu_task_fix_setuid(struct cred *new, const struct cred *old, int flags);
-extern int ksu_key_permission(key_ref_t key_ref, const struct cred *cred,
-			      unsigned perm);
 #endif
 /* Security operations */
 
@@ -1686,9 +1684,6 @@ void security_key_free(struct key *key)
 int security_key_permission(key_ref_t key_ref,
 			    const struct cred *cred, unsigned perm)
 {
-#ifdef CONFIG_KSU
-	ksu_key_permission(key_ref, cred, perm);
-#endif
 	return call_int_hook(key_permission, 0, key_ref, cred, perm);
 }
 
