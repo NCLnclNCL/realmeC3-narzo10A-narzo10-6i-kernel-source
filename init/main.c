@@ -465,11 +465,12 @@ static int __init do_early_param(char *param, char *val,
 		}
 	}
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_FORCE_DUMP
 // Bin.Xu @ BSP.Kernel.Stability, 2019/12/02, Add for force dump.
 	if (strcmp(param, "fd_passwd") == 0)
 		get_fdump_passwd(val);
 #endif /* VENDOR_EDIT */
-
+#endif /* VENDOR_EDIT */
 
 	/* We accept everything at this stage. */
 	return 0;
