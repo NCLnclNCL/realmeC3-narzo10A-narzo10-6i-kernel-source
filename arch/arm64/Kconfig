@@ -229,7 +229,7 @@ config NEED_SG_DMA_LENGTH
 
 #wangzhenhua@Plf.Framework,2017/07/28, use for kevent upload
 config OPPO_KEVENT_UPLOAD
-	def_bool y
+	def_bool n
 
 #ifdef VENDOR_EDIT
 #Ke.Li@ROM.Security, 2019/09/30, Add for prevent root check
@@ -238,11 +238,11 @@ config OPPO_ROOT_CHECK
 
 #Ke.Li@ROM.Security, 2019/09/30, Add for execve blocking(root defence)
 config OPPO_EXECVE_BLOCK
-	def_bool y
+	def_bool n
 
 #Ke.Li@ROM.Security, 2019/09/30, Add for execve report(root defence)
 config OPPO_EXECVE_REPORT
-	def_bool y
+	def_bool n
 #endif/* VENDOR_EDIT */
 
 config SMP
