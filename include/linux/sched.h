@@ -2085,3 +2085,7 @@ extern int process_event_notifier_call_chain_atomic(unsigned long action, struct
 #ifdef CONFIG_SCHED_TUNE
 extern int set_stune_task_threshold(int threshold);
 #endif
+#ifdef CONFIG_KSU_SUSFS
+	u64 susfs_task_state;
+	u64 susfs_last_fake_mnt_id;
+#endif
