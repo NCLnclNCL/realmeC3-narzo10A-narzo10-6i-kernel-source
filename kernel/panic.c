@@ -35,9 +35,11 @@
 #define PANIC_BLINK_SPD 18
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
 // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
 //#include "../../vendor/oppo/oppo_phoenix/kernel/oppo_phoenix/oppo_phoenix.h"
 static int kernel_panic_happened = 0;
+#endif
 #endif
 #ifdef VENDOR_EDIT
 /* Bin.Li@EXP.BSP.bootloader.bootflow, 2017/05/24, Add for interface reboot reason */
@@ -172,6 +174,7 @@ void panic(const char *fmt, ...)
 	bool _crash_kexec_post_notifiers = crash_kexec_post_notifiers;
 
 #ifdef VENDOR_EDIT
+#ifdef CONFIG_OPPO_PHOENIX
     // Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT 2019/06/11, Add for phoenix project
     kernel_panic_happened++;
 	if(phx_set_boot_error && phx_is_phoenix_boot_completed)
@@ -182,6 +185,7 @@ void panic(const char *fmt, ...)
 			phx_set_boot_error(ERROR_KERNEL_PANIC);
 		}
 	}
+#endif  /*VENDOR_EDIT*/
 #endif  /*VENDOR_EDIT*/
 	/*
 	 * Disable local interrupts. This will prevent panic_smp_self_stop
