@@ -518,7 +518,7 @@ static void fbt_set_idleprefer_locked(int enable)
 
 	xgf_trace("fpsgo %s idelprefer", enable?"enable":"disbale");
 #ifdef CONFIG_SCHED_TUNE
-	prefer_idle_for_perf_idx(CGROUP_TA, enable);
+	//prefer_idle_for_perf_idx(CGROUP_TA, enable);
 #endif
 	set_idleprefer = enable;
 }
