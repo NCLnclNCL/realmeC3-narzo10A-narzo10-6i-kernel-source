@@ -582,7 +582,7 @@ static int __init bright_screen_check_init(void)
 	proc_create("brightCheck", 0666, NULL, &bright_screen_check_proc_fops);
 	proc_create("brightCheckStatus", 0666, NULL, &bright_screen_check_status_proc_fops);
 
-	proc_create("brightSwitch", 0666 NULL, &bright_screen_switch_proc_fops);
+	proc_create("brightSwitch", 0666, NULL, &bright_screen_switch_proc_fops);
 //	init_waitqueue_head(&bright_check_wq);
 //	INIT_WORK(&g_bright_data.error_happen_work, bright_error_happen_work);
 //	INIT_WORK(&g_bright_data.clear_error_happened_flag_work, bright_clear_error_happened_flag_work);
