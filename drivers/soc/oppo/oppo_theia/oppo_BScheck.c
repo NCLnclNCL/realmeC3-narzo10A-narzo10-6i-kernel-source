@@ -7,7 +7,7 @@
 #include <linux/notifier.h>
 #include <linux/timer.h>
 #include <linux/kthread.h>
-#include <soc/oplus/system/oplus_bscheck.h>
+#include "oppo_BScheck.h"
 #include <asm/uaccess.h>
 #include <linux/proc_fs.h>
 #include <linux/input.h>
