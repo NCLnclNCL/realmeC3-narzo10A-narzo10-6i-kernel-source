@@ -4,6 +4,6 @@
 #change 'y' to 'n', if you want fo close theia feature
 config OPLUS_FEATURE_THEIA
     tristate "oppo theia project"
-    default y
+    default n
     help
       define this config to init oppo theia project.
