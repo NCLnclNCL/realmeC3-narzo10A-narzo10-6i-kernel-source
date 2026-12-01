@@ -152,66 +152,13 @@ EXPORT_SYMBOL(black_screen_timer_restart);
 static ssize_t black_screen_check_proc_read(struct file *file, char __user *buf,
 		size_t count,loff_t *off)
 {
-    char page[256] = {0};
-    int len = 0;
-
-    len = sprintf(&page[len],"%d %u %d %d\n",
-        g_black_data.status,g_black_data.timeout_ms,g_black_data.is_panic,g_black_data.get_log);
-
-    if(len > *off)
-        len -= *off;
-    else
-        len = 0;
-
-    if(copy_to_user(buf,page,(len < count ? len : count))){
-       return -EFAULT;
-    }
-    *off += len < count ? len : count;
-    return (len < count ? len : count);
+  return 0;
 
 }
 
 static ssize_t black_screen_check_proc_write(struct file *file, const char __user *buf,
 		size_t count,loff_t *off)
 {
-    int tmp_status = 0;
-    int tmp_timeout = 0;
-    int tmp_isPanic = 0;
-    int tmp_log = 0;
-    int ret = 0;
-    char buffer[40] = {0};
-
-    if(g_black_data.status == BLACK_STATUS_INIT || g_black_data.status == BLACK_STATUS_INIT_FAIL){
-    	BLACK_DEBUG_PRINTK("%s init not finish: status = %d\n", __func__, g_black_data.status);
-    	return count;
-    }
-
-    if (count > 40) {
-       count = 40;
-    }
-
-    if (copy_from_user(buffer, buf, count)) {
-    	BLACK_DEBUG_PRINTK("%s: read proc input error.\n", __func__);
-    	return count;
-    }
-    ret = sscanf(buffer, "%d %u %d %d", &tmp_status,&tmp_timeout,&tmp_isPanic,&tmp_log);
-
-    if (ret == 1) {
-    	g_black_data.status = tmp_status;
-    } else if(ret == 4){
-    	g_black_data.status = tmp_status;
-    	if(tmp_timeout)
-    		g_black_data.timeout_ms = tmp_timeout;
-    	g_black_data.is_panic = tmp_isPanic;
-    	g_black_data.get_log = tmp_log;
-    }else{
-        BLACK_DEBUG_PRINTK("%s invalid content: '%s', length = %zd\n", __func__, buffer, count);
-    }
-    def_swich = tmp_status == BLACK_STATUS_CHECK_ENABLE|| BLACK_STATUS_CHECK_DEBUG == tmp_status;
-
-    BLACK_DEBUG_PRINTK("%s: status = %d timeout_ms = %u is_panic = %d\n",
-    	__func__, g_black_data.status,g_black_data.timeout_ms,g_black_data.is_panic);
-
 	return count;
 
 }
@@ -239,23 +186,6 @@ static ssize_t black_screen_report_proc_write(struct file *file, const char __us
 		size_t count,loff_t *off)
 {
 
-    char buffer[stage_brief_size] = {0};
-
-	if(g_black_data.status == BLACK_STATUS_INIT || g_black_data.status == BLACK_STATUS_INIT_FAIL){
-		BLACK_DEBUG_PRINTK("%s init not finish: status = %d\n", __func__, g_black_data.status);
-		return count;
-	}
-
-    if (count > stage_brief_size) {
-       count = stage_brief_size;
-    }
-
-    if (copy_from_user(buffer, buf, count)) {
-		BLACK_DEBUG_PRINTK("%s: read proc input error.\n", __func__);
-		return count;
-    }
-
-    record_stage(buffer);
 	return count;
 }
 
@@ -324,11 +254,7 @@ static void print_all_flow(void)
 static ssize_t black_screen_report_proc_read(struct file *file, char __user *buf,
 		size_t count,loff_t *off)
 {
-    BLACK_DEBUG_PRINTK("enter black_screen_report_proc_read %d  %d",count,*off);
-
-    print_all_flow();
-
-    return rick_pick_fail_stage( file, buf, count, off);
+return 0;
 }
 
 static int passok(int stage)
@@ -350,36 +276,6 @@ static ssize_t black_screen_ur_process(int stage)
 static ssize_t black_screen_switch_proc_write(struct file *file, const char __user *buf,
 		size_t count,loff_t *off)
 {
-	int tmp_stage = 0;
-	int ret = 0;
-    char buffer[40] = {0};
-
-	if(g_black_data.status == BLACK_STATUS_INIT || g_black_data.status == BLACK_STATUS_INIT_FAIL){
-		BLACK_DEBUG_PRINTK("%s init not finish: status = %d\n", __func__, g_black_data.status);
-		return count;
-	}
-
-    if (count > 40) {
-       count = 40;
-    }
-
-    if (copy_from_user(buffer, buf, count)) {
-		BLACK_DEBUG_PRINTK("%s: read proc input error.\n", __func__);
-		return count;
-    }
-
-	ret = sscanf(buffer, "%d", &tmp_stage);
-    if(1 == tmp_stage)
-    {
-        del_timer(&g_black_data.timer);
-    }
-
-    if (ret == 1) {
-		BLACK_DEBUG_PRINTK("%s recv us report  stage: %d\n", __func__, tmp_stage);
-		black_screen_ur_process(tmp_stage);
-	}else{
-	    BLACK_DEBUG_PRINTK("%s invalid content: '%s', length = %zd\n", __func__, buf, count);
-	}
 
 	return count;
 }
@@ -815,10 +711,10 @@ static int __init black_screen_check_init(void)
   //      printk("block_screen_init register fb client fail\n");
 //		return ret;
  //   }
-	proc_create("blackCheck", S_IRWXUGO, NULL, &black_screen_check_proc_fops);
-	proc_create("blackCheckStatus", S_IRWXUGO, NULL, &black_screen_check_status_proc_fops);
-	proc_create("theiaPwkReport", S_IRWXUGO, NULL, &black_screen_report_proc_fops);
-	proc_create("blackSwitch", S_IRWXUGO, NULL, &black_screen_switch_proc_fops);
+	proc_create("blackCheck", 0666, NULL, &black_screen_check_proc_fops);
+	proc_create("blackCheckStatus", 0666, NULL, &black_screen_check_status_proc_fops);
+	proc_create("theiaPwkReport", 0666, NULL, &black_screen_report_proc_fops);
+	proc_create("blackSwitch", 0666, NULL, &black_screen_switch_proc_fops);
 	//init_waitqueue_head(&black_check_wq);
 	//INIT_WORK(&g_black_data.error_happen_work, black_error_happen_work);
 	//INIT_WORK(&g_black_data.clear_error_happened_flag_work, black_clear_error_happened_flag_work);
@@ -840,13 +736,6 @@ static int __init black_screen_check_init(void)
 
 static void __exit black_screen_exit(void)
 {
-	del_timer(&g_black_data.timer);
-    fb_unregister_client(&g_black_data.fb_notif);
-    if (!flow_buf)
-    {
-        vfree(flow_buf);
-        flow_buf = NULL;
-    }
 }
 
 late_initcall(black_screen_check_init);

@@ -142,67 +142,12 @@ EXPORT_SYMBOL(bright_screen_timer_restart);
 static ssize_t bright_screen_check_proc_read(struct file *file, char __user *buf,
 		size_t count,loff_t *off)
 {
-	char page[256] = {0};
-	int len = 0;
-
-	len = sprintf(&page[len],"%d %u %d %d\n",
-		g_bright_data.status,g_bright_data.timeout_ms,g_bright_data.is_panic,g_bright_data.get_log);
-
-	if(len > *off)
-	   len -= *off;
-	else
-	   len = 0;
-
-	if(copy_to_user(buf,page,(len < count ? len : count))){
-	   return -EFAULT;
-	}
-	*off += len < count ? len : count;
-	return (len < count ? len : count);
-
+return 0;
 }
 
 static ssize_t bright_screen_check_proc_write(struct file *file, const char __user *buf,
 		size_t count,loff_t *off)
-{
-	int tmp_status = 0;
-	int tmp_timeout = 0;
-	int tmp_isPanic = 0;
-	int tmp_log = 0;
-	int ret = 0;
-    char buffer[40] = {0};
-
-	if(g_bright_data.status == BRIGHT_STATUS_INIT || g_bright_data.status == BRIGHT_STATUS_INIT_FAIL){
-		BRIGHT_DEBUG_PRINTK("%s init not finish: status = %d\n", __func__, g_bright_data.status);
-		return count;
-	}
-
-    if (count > 40) {
-       count = 40;
-    }
-
-    if (copy_from_user(buffer, buf, count)) {
-		BRIGHT_DEBUG_PRINTK("%s: read proc input error.\n", __func__);
-		return count;
-    }
-	ret = sscanf(buffer, "%d %u %d %d", &tmp_status,&tmp_timeout,&tmp_isPanic,&tmp_log);
-
-    if (ret == 1) {
-    	g_bright_data.status = tmp_status;
-	} else if(ret == 4){
-		g_bright_data.status = tmp_status;
-		if(tmp_timeout)
-			g_bright_data.timeout_ms = tmp_timeout;
-		g_bright_data.is_panic = tmp_isPanic;
-		g_bright_data.get_log = tmp_log;
-	}else{
-	    BRIGHT_DEBUG_PRINTK("%s invalid content: '%s', length = %zd\n", __func__, buffer, count);
-	}
-
-	def_swich = tmp_status == BRIGHT_STATUS_CHECK_ENABLE || BRIGHT_STATUS_CHECK_DEBUG == tmp_status;
-	BRIGHT_DEBUG_PRINTK("%s: status = %d timeout_ms = %u is_panic = %d\n",
-		__func__, g_bright_data.status,g_bright_data.timeout_ms,g_bright_data.is_panic);
-
-	return count;
+{	return count;
 
 }
 
@@ -215,36 +160,7 @@ struct file_operations bright_screen_check_proc_fops = {
 static ssize_t bright_screen_check_status_proc_read(struct file *file, char __user *buf,
 		size_t count,loff_t *off)
 {
-	char page[256] = {0};
-	int len = 0;
-	int error_detected = 0;
-
-	BRIGHT_DEBUG_PRINTK("read bright_err_detected:%d count:%d begin\n",
-		g_bright_data.error_detected, g_bright_data.error_count_new);
-	wait_event_interruptible(bright_check_wq,g_bright_data.error_detected>0);
-	BRIGHT_DEBUG_PRINTK("read bright_err_detected:%d count:%d end\n",
-		g_bright_data.error_detected, g_bright_data.error_count_new);
-
-	if (g_bright_data.error_detected) {
-		len = sprintf(&page[len],"%d", g_bright_data.error_count_new);
-	} else {
-		len = sprintf(&page[len],"%d", 0);
-	}
-	error_detected = g_bright_data.error_detected;
-	g_bright_data.error_detected = 0;
-	if(len > *off)
-	   len -= *off;
-	else
-	   len = 0;
-	if(copy_to_user(buf,page,(len < count ? len : count))){
-	   return -EFAULT;
-	}
-	*off += len < count ? len : count;
-	if (error_detected) {
-		schedule_work(&g_bright_data.clear_error_happened_flag_work);
-	}
-
-	return (len < count ? len : count);
+return 0;
 
 }
 
@@ -633,37 +549,6 @@ static ssize_t bright_screen_ur_process(int stage)
 static ssize_t bright_screen_switch_proc_write(struct file *file, const char __user *buf,
 		size_t count,loff_t *off)
 {
-	int tmp_stage = 0;
-	int ret = 0;
-    char buffer[40] = {0};
-
-	if(g_bright_data.status == BRIGHT_STATUS_INIT || g_bright_data.status == BRIGHT_STATUS_INIT_FAIL){
-		BRIGHT_DEBUG_PRINTK("%s init not finish: status = %d\n", __func__, g_bright_data.status);
-		return count;
-	}
-
-    if (count > 40) {
-       count = 40;
-    }
-
-    if (copy_from_user(buffer, buf, count)) {
-		BRIGHT_DEBUG_PRINTK("%s: read proc input error.\n", __func__);
-		return count;
-    }
-
-	ret = sscanf(buffer, "%d", &tmp_stage);
-    if(1 == tmp_stage)
-    {
-        del_timer(&g_bright_data.timer);
-    }
-
-    if (ret == 1) {
-		BRIGHT_DEBUG_PRINTK("%s recv us report  stage: %d\n", __func__, tmp_stage);
-		bright_screen_ur_process(tmp_stage);
-    	//g_black_data.status = tmp_status;
-	}else{
-	    BRIGHT_DEBUG_PRINTK("%s invalid content: '%s', length = %zd\n", __func__, buf, count);
-	}
 
 	return count;
 }
@@ -694,10 +579,10 @@ static int __init bright_screen_check_init(void)
  //       printk("bright block_screen_init register fb client fail\n");
 //		return ret;
  //   }
-	proc_create("brightCheck", S_IRWXUGO, NULL, &bright_screen_check_proc_fops);
-	proc_create("brightCheckStatus", S_IRWXUGO, NULL, &bright_screen_check_status_proc_fops);
+	proc_create("brightCheck", 0666, NULL, &bright_screen_check_proc_fops);
+	proc_create("brightCheckStatus", 0666, NULL, &bright_screen_check_status_proc_fops);
 
-	proc_create("brightSwitch", S_IRWXUGO, NULL, &bright_screen_switch_proc_fops);
+	proc_create("brightSwitch", 0666 NULL, &bright_screen_switch_proc_fops);
 //	init_waitqueue_head(&bright_check_wq);
 //	INIT_WORK(&g_bright_data.error_happen_work, bright_error_happen_work);
 //	INIT_WORK(&g_bright_data.clear_error_happened_flag_work, bright_clear_error_happened_flag_work);
@@ -713,8 +598,6 @@ static int __init bright_screen_check_init(void)
 static void __exit bright_screen_exit(void)
 {
 
-	del_timer(&g_bright_data.timer);
-    fb_unregister_client(&g_bright_data.fb_notif);
 }
 
 late_initcall(bright_screen_check_init);
