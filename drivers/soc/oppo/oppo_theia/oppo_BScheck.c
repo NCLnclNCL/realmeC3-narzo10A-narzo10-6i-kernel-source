@@ -7,7 +7,6 @@
 #include <linux/notifier.h>
 #include <linux/timer.h>
 #include <linux/kthread.h>
-#include "oppo_BScheck.h"
 #include <asm/uaccess.h>
 #include <linux/proc_fs.h>
 #include <linux/input.h>
@@ -805,36 +804,36 @@ static int __init black_screen_check_init(void)
 {
 	int ret = 0;
 
-	g_black_data.fb_notif.notifier_call = black_fb_notifier_callback;
-#ifdef CONFIG_DRM_MSM
-	msm_drm_register_client(&g_black_data.fb_notif);
-#else
-	fb_register_client(&g_black_data.fb_notif);
-#endif
-    if (ret) {
-		g_black_data.status = ret;
-        printk("block_screen_init register fb client fail\n");
-		return ret;
-    }
+//	g_black_data.fb_notif.notifier_call = black_fb_notifier_callback;
+//#ifdef CONFIG_DRM_MSM
+//	msm_drm_register_client(&g_black_data.fb_notif);
+//#else
+//	fb_register_client(&g_black_data.fb_notif);
+//#endif
+ //   if (ret) {
+//		g_black_data.status = ret;
+  //      printk("block_screen_init register fb client fail\n");
+//		return ret;
+ //   }
 	proc_create("blackCheck", S_IRWXUGO, NULL, &black_screen_check_proc_fops);
 	proc_create("blackCheckStatus", S_IRWXUGO, NULL, &black_screen_check_status_proc_fops);
 	proc_create("theiaPwkReport", S_IRWXUGO, NULL, &black_screen_report_proc_fops);
 	proc_create("blackSwitch", S_IRWXUGO, NULL, &black_screen_switch_proc_fops);
-	init_waitqueue_head(&black_check_wq);
-	INIT_WORK(&g_black_data.error_happen_work, black_error_happen_work);
-	INIT_WORK(&g_black_data.clear_error_happened_flag_work, black_clear_error_happened_flag_work);
-	INIT_DELAYED_WORK(&g_black_data.determine_init_status_work, black_determine_init_status_work);
+	//init_waitqueue_head(&black_check_wq);
+	//INIT_WORK(&g_black_data.error_happen_work, black_error_happen_work);
+	//INIT_WORK(&g_black_data.clear_error_happened_flag_work, black_clear_error_happened_flag_work);
+	//INIT_DELAYED_WORK(&g_black_data.determine_init_status_work, black_determine_init_status_work);
 
-	timer_setup((&g_black_data.timer), (black_timer_func),TIMER_DEFERRABLE);
-	schedule_delayed_work(&g_black_data.determine_init_status_work,
-			msecs_to_jiffies(BLACK_INIT_STATUS_TIMEOUT_MS));
-	g_black_data.status = get_status();
+//	timer_setup((&g_black_data.timer), (black_timer_func),TIMER_DEFERRABLE);
+//	schedule_delayed_work(&g_black_data.determine_init_status_work,
+//			msecs_to_jiffies(BLACK_INIT_STATUS_TIMEOUT_MS));
+//	g_black_data.status = get_status();
 
-    flow_buf= vmalloc(stage_brief_size*flow_size);
-    if (!flow_buf)
-        return -ENOMEM;
-    memset(flow_buf,0,stage_brief_size*flow_size);
-    flow_buf_curr = flow_buf;
+ //   flow_buf= vmalloc(stage_brief_size*flow_size);
+  //  if (!flow_buf)
+  //      return -ENOMEM;
+  //  memset(flow_buf,0,stage_brief_size*flow_size);
+  //  flow_buf_curr = flow_buf;
 
 	return 0;
 }

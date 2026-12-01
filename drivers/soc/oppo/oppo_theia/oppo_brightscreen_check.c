@@ -7,8 +7,8 @@
 #include <linux/notifier.h>
 #include <linux/timer.h>
 #include <linux/kthread.h>
-#include "oppo_BScheck.h"
-#include "oplus_brightscreen_check.h"
+//#include "oppo_BScheck.h"
+//#include "oplus_brightscreen_check.h"
 
 #include <asm/uaccess.h>
 #include <linux/proc_fs.h>
@@ -683,30 +683,30 @@ static int __init bright_screen_check_init(void)
 	int ret = 0;
 
 
-	g_bright_data.fb_notif.notifier_call = bright_fb_notifier_callback;
-#ifdef CONFIG_DRM_MSM
-	msm_drm_register_client(&g_bright_data.fb_notif);
-#else
-	fb_register_client(&g_bright_data.fb_notif);
-#endif
-    if (ret) {
-		g_bright_data.status = ret;
-        printk("bright block_screen_init register fb client fail\n");
-		return ret;
-    }
+//	g_bright_data.fb_notif.notifier_call = bright_fb_notifier_callback;
+//#ifdef CONFIG_DRM_MSM
+//	msm_drm_register_client(&g_bright_data.fb_notif);
+//#else
+//	fb_register_client(&g_bright_data.fb_notif);
+//#endif
+ //   if (ret) {
+	//	g_bright_data.status = ret;
+ //       printk("bright block_screen_init register fb client fail\n");
+//		return ret;
+ //   }
 	proc_create("brightCheck", S_IRWXUGO, NULL, &bright_screen_check_proc_fops);
 	proc_create("brightCheckStatus", S_IRWXUGO, NULL, &bright_screen_check_status_proc_fops);
 
 	proc_create("brightSwitch", S_IRWXUGO, NULL, &bright_screen_switch_proc_fops);
-	init_waitqueue_head(&bright_check_wq);
-	INIT_WORK(&g_bright_data.error_happen_work, bright_error_happen_work);
-	INIT_WORK(&g_bright_data.clear_error_happened_flag_work, bright_clear_error_happened_flag_work);
-	INIT_DELAYED_WORK(&g_bright_data.determine_init_status_work, bright_determine_init_status_work);
+//	init_waitqueue_head(&bright_check_wq);
+//	INIT_WORK(&g_bright_data.error_happen_work, bright_error_happen_work);
+//	INIT_WORK(&g_bright_data.clear_error_happened_flag_work, bright_clear_error_happened_flag_work);
+//	INIT_DELAYED_WORK(&g_bright_data.determine_init_status_work, bright_determine_init_status_work);
 
-	timer_setup((&g_bright_data.timer), (bright_timer_func),TIMER_DEFERRABLE);
-	schedule_delayed_work(&g_bright_data.determine_init_status_work,
-		msecs_to_jiffies(BRIGHT_INIT_STATUS_TIMEOUT_MS));
-	g_bright_data.status = get_status();
+//	timer_setup((&g_bright_data.timer), (bright_timer_func),TIMER_DEFERRABLE);
+//	schedule_delayed_work(&g_bright_data.determine_init_status_work,
+//		msecs_to_jiffies(BRIGHT_INIT_STATUS_TIMEOUT_MS));
+//	g_bright_data.status = get_status();
 	return 0;
 }
 
