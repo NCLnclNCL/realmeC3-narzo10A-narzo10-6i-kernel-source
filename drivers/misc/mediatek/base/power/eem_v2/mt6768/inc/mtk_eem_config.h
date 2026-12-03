@@ -210,15 +210,15 @@ enum mt_cpu_dvfs_id {
 #define VBOOT_PMIC_CLR	(0)
 #define VBOOT_VAL		(0x60) /* volt domain: 0.8v */
 #define VMAX_VAL		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL		(0x42) /* volt domain: 0.631v*/
-#define VCO_VAL			(0x3A)
+#define VMIN_VAL		(0x3C) /* volt domain: 0.631v*/
+#define VCO_VAL			(0x34)
 #define DVTFIXED_VAL	(0x4)
 #define DVTFIXED_M_VAL	(0x07)
 
 
 #define VMAX_VAL_B		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_B		(0x42) /* volt domain: 0.631v*/
-#define VCO_VAL_B		(0x3A) /* volt domain: 0.631v*/
+#define VMIN_VAL_B		(0x3C) /* volt domain: 0.631v*/
+#define VCO_VAL_B		(0x34) /* volt domain: 0.631v*/
 #define DVTFIXED_VAL_B	(0x3)
 
 #define DTHI_VAL		(0x01) /* positive */
@@ -231,8 +231,8 @@ enum mt_cpu_dvfs_id {
 
 /* different for CCI */
 #define VMAX_VAL_CCI		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_CCI		(0x42)
-#define VCO_VAL_CCI		(0x3A)
+#define VMIN_VAL_CCI		(0x3C)
+#define VCO_VAL_CCI		(0x34)
 #define DVTFIXED_VAL_CCI	(0x4)
 
 
@@ -255,25 +255,25 @@ enum mt_cpu_dvfs_id {
 
 /* different for L_L */
 #define VMAX_VAL_LL                     (0x37)
-#define VMIN_VAL_LL                     (0x0F)
-#define VCO_VAL_LL                      (0x0F)
+#define VMIN_VAL_LL                     (0x09)
+#define VCO_VAL_LL                      (0x09)
 
 /* different for B_L */
 #define VMAX_VAL_BL                     (0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_BL                     (0x3A)
-#define VCO_VAL_BL                      (0x3A)
+#define VMIN_VAL_BL                     (0x34)
+#define VCO_VAL_BL                      (0x34)
 #define DVTFIXED_VAL_BL					(0x2)
 
 /* different for L_H */
 #define VMAX_VAL_H			(0x50)
-#define VMIN_VAL_H			(0x2A)
-#define VCO_VAL_H			(0x2A)
+#define VMIN_VAL_H			(0x24)
+#define VCO_VAL_H			(0x24)
 #define DVTFIXED_VAL_H			(0x03)
 
 /* different for B_H */
 #define VMAX_VAL_BH			(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_BH			(0x3A)
-#define VCO_VAL_BH			(0x3A)
+#define VMIN_VAL_BH			(0x34)
+#define VCO_VAL_BH			(0x34)
 #define DVTFIXED_VAL_BH		(0x3)
 
 /* different for APU */
