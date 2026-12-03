@@ -210,15 +210,15 @@ enum mt_cpu_dvfs_id {
 #define VBOOT_PMIC_CLR	(0)
 #define VBOOT_VAL		(0x60) /* volt domain: 0.8v */
 #define VMAX_VAL		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL		(0x48) /* volt domain: 0.631v*/
-#define VCO_VAL			(0x40)
+#define VMIN_VAL		(0x42) /* volt domain: 0.631v*/
+#define VCO_VAL			(0x3A)
 #define DVTFIXED_VAL	(0x4)
 #define DVTFIXED_M_VAL	(0x07)
 
 
 #define VMAX_VAL_B		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_B		(0x48) /* volt domain: 0.631v*/
-#define VCO_VAL_B		(0x40) /* volt domain: 0.631v*/
+#define VMIN_VAL_B		(0x42) /* volt domain: 0.631v*/
+#define VCO_VAL_B		(0x3A) /* volt domain: 0.631v*/
 #define DVTFIXED_VAL_B	(0x3)
 
 #define DTHI_VAL		(0x01) /* positive */
@@ -231,49 +231,49 @@ enum mt_cpu_dvfs_id {
 
 /* different for CCI */
 #define VMAX_VAL_CCI		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_CCI		(0x48)
-#define VCO_VAL_CCI		(0x40)
+#define VMIN_VAL_CCI		(0x42)
+#define VCO_VAL_CCI		(0x3A)
 #define DVTFIXED_VAL_CCI	(0x4)
 
 
 /* different for GPU */
 #define VMAX_VAL_GPU                    (0x94) /* eem domain: 1.11875v*/
-#define VMIN_VAL_GPU                    (0x42) /* eem domain: 0.6125v*/
-#define VCO_VAL_GPU                     (0x40) /* eem domain: 0.575v*/
+#define VMIN_VAL_GPU                    (0x3C) /* eem domain: 0.6125v*/
+#define VCO_VAL_GPU                     (0x3A) /* eem domain: 0.575v*/
 
 /* different for GPU_L */
 #define VMAX_VAL_GL                     (0x38)
-#define VMIN_VAL_GL                     (0x40)
-#define VCO_VAL_GL                      (0x40)
+#define VMIN_VAL_GL                     (0x3A)
+#define VCO_VAL_GL                      (0x3A)
 #define DVTFIXED_VAL_GL					(0x02)
 #define DVTFIXED_VAL_GPU				(0x02)
 
 /* different for GPU_H */
 #define VMAX_VAL_GH                     (0x73) /* volt domain: 1.11875v*/
-#define VMIN_VAL_GH                     (0x20)
-#define VCO_VAL_GH                      (0x20)
+#define VMIN_VAL_GH                     (0x1A)
+#define VCO_VAL_GH                      (0x1A)
 
 /* different for L_L */
 #define VMAX_VAL_LL                     (0x37)
-#define VMIN_VAL_LL                     (0x15)
-#define VCO_VAL_LL                      (0x15)
+#define VMIN_VAL_LL                     (0x0F)
+#define VCO_VAL_LL                      (0x0F)
 
 /* different for B_L */
 #define VMAX_VAL_BL                     (0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_BL                     (0x40)
-#define VCO_VAL_BL                      (0x40)
+#define VMIN_VAL_BL                     (0x3A)
+#define VCO_VAL_BL                      (0x3A)
 #define DVTFIXED_VAL_BL					(0x2)
 
 /* different for L_H */
 #define VMAX_VAL_H			(0x50)
-#define VMIN_VAL_H			(0x30)
-#define VCO_VAL_H			(0x30)
+#define VMIN_VAL_H			(0x2A)
+#define VCO_VAL_H			(0x2A)
 #define DVTFIXED_VAL_H			(0x03)
 
 /* different for B_H */
 #define VMAX_VAL_BH			(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_BH			(0x40)
-#define VCO_VAL_BH			(0x40)
+#define VMIN_VAL_BH			(0x3A)
+#define VCO_VAL_BH			(0x3A)
 #define DVTFIXED_VAL_BH		(0x3)
 
 /* different for APU */
