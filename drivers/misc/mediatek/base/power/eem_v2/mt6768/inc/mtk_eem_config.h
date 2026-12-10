@@ -217,7 +217,7 @@ enum mt_cpu_dvfs_id {
 
 
 #define VMAX_VAL_B		(0x94) /* volt domain: 1.11875v*/
-#define VMIN_VAL_B		(0x3C) /* volt domain: 0.631v*/
+#define VMIN_VAL_B		(0x3F) /* volt domain: 0.631v*/
 #define VCO_VAL_B		(0x37) /* volt domain: 0.631v*/
 #define DVTFIXED_VAL_B	(0x3)
 
